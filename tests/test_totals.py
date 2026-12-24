@@ -1,6 +1,6 @@
 import unittest
 
-from shop.totals import subtotal, total
+from shop.totals import subtotal, total, with_shipping
 
 
 class Totals(unittest.TestCase):
@@ -16,6 +16,10 @@ class Totals(unittest.TestCase):
         for wrong in (-1, 101):
             with self.assertRaises(ValueError):
                 total([(100, 1)], wrong)
+
+    def test_a_large_order_ships_free_and_a_small_one_does_not(self):
+        self.assertEqual(with_shipping([(6000, 1)]), 6000)
+        self.assertEqual(with_shipping([(1000, 1)]), 1495)
 
 
 if __name__ == '__main__':

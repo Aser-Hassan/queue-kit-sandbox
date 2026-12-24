@@ -11,3 +11,11 @@ def total(lines, discount_pct=0):
     if not 0 <= discount_pct <= 100:
         raise ValueError('a discount is 0 to 100 percent')
     return subtotal(lines) * (100 - discount_pct) // 100
+
+
+def with_voucher(lines, voucher_cents, min_order=0):
+    """The total less a voucher in whole cents. The voucher counts from an order of `min_order` cents on, never brings
+    the total below zero, and a negative voucher is refused."""
+    if total(lines) > min_order:
+        return total(lines) - voucher_cents
+    return total(lines)

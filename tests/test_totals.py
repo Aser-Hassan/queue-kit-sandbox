@@ -1,6 +1,6 @@
 import unittest
 
-from shop.totals import subtotal, total
+from shop.totals import subtotal, total, with_voucher
 
 
 class Totals(unittest.TestCase):
@@ -16,6 +16,10 @@ class Totals(unittest.TestCase):
         for wrong in (-1, 101):
             with self.assertRaises(ValueError):
                 total([(100, 1)], wrong)
+
+    def test_a_voucher_comes_off_the_total(self):
+        self.assertEqual(with_voucher([(2000, 1)], 500, min_order=1000), 1500)
+        self.assertEqual(with_voucher([(900, 1)], 500, min_order=1000), 900)
 
 
 if __name__ == '__main__':

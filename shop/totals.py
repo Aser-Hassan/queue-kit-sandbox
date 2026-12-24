@@ -11,3 +11,15 @@ def total(lines, discount_pct=0):
     if not 0 <= discount_pct <= 100:
         raise ValueError('a discount is 0 to 100 percent')
     return subtotal(lines) * (100 - discount_pct) // 100
+
+
+FREE_SHIPPING_FROM = 5000
+SHIPPING = 495
+
+
+def with_shipping(lines, discount_pct=0):
+    """The total with shipping: free when the total to pay is 50.00 or more, and nothing for an empty order."""
+    to_pay = total(lines, discount_pct)
+    if not lines or to_pay >= FREE_SHIPPING_FROM:
+        return to_pay
+    return to_pay + SHIPPING

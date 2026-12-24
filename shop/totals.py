@@ -19,6 +19,7 @@ SHIPPING = 495
 
 def with_shipping(lines, discount_pct=0):
     """The total with shipping: free when the total to pay is 50.00 or more, and nothing for an empty order."""
-    if subtotal(lines) > FREE_SHIPPING_FROM:
-        return total(lines, discount_pct)
-    return total(lines, discount_pct) + SHIPPING
+    to_pay = total(lines, discount_pct)
+    if not lines or to_pay >= FREE_SHIPPING_FROM:
+        return to_pay
+    return to_pay + SHIPPING

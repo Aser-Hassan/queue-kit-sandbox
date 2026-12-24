@@ -21,6 +21,16 @@ class Totals(unittest.TestCase):
         self.assertEqual(with_shipping([(6000, 1)]), 6000)
         self.assertEqual(with_shipping([(1000, 1)]), 1495)
 
+    def test_free_shipping_counts_the_total_after_the_discount(self):
+        self.assertEqual(with_shipping([(6000, 1)], 20), 4800 + 495)
+
+    def test_an_order_of_exactly_50_00_ships_free(self):
+        self.assertEqual(with_shipping([(5000, 1)]), 5000)
+        self.assertEqual(with_shipping([(5000, 2)], 50), 5000)
+
+    def test_an_empty_order_pays_no_shipping(self):
+        self.assertEqual(with_shipping([]), 0)
+
 
 if __name__ == '__main__':
     unittest.main()
